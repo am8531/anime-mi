@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #242329;
+    --ink-muted: #6c6a74;
+    --paper: #f8f7f3;
+    --paper-soft: #f1efe9;
+    --paper-shade: #e5e2da;
+    --indigo: #313466;
+    --indigo-deep: #24264f;
+    --plum: #5a2f52;
+    --hairline: rgba(36, 35, 41, 0.22);
+    --hairline-strong: rgba(36, 35, 41, 0.78);
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f8f7f3;
+    color: var(--ink);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.font-sketch-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-sketch-serif {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mail-hand {
+  font-family: 'Caveat', 'Fraunces', Georgia, cursive;
+}
+
+/* Stark Minimalist Paper & Ink Surfaces (Zero backdrop-filter over WebGL) */
+.ink-card {
+  background-color: rgba(248, 247, 243, 0.96);
+  border: 1.5px solid #242329;
+  box-shadow: 0 2px 0 rgba(36, 35, 41, 0.08);
+}
+
+.ink-paper {
+  background-color: #f8f7f3;
+  border: 1.5px solid #242329;
+  box-shadow: 0 6px 22px rgba(24, 24, 32, 0.12);
+}
+
+.ink-btn {
+  background-color: rgba(248, 247, 243, 0.96);
+  color: var(--ink);
+  border: 1.5px solid rgba(36, 35, 41, 0.78);
+  box-shadow: 0 1px 0 rgba(36, 35, 41, 0.1);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.ink-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: #242329;
+  transform: translateY(-1px);
+}
+
+.ink-btn:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.ink-btn-active {
+  background-color: var(--indigo);
+  color: #f8f7f3;
+  border-color: #242329;
+}
+
+.ink-btn-active:hover:not(:disabled) {
+  background-color: var(--indigo-deep);
+  border-color: #242329;
+  color: #f8f7f3;
+}
+
+.ink-btn-sage {
+  background-color: var(--plum);
+  color: #f8f7f3;
+  border: 1.5px solid #242329;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.ink-btn-sage:hover:not(:disabled) {
+  background-color: #482441;
+  transform: translateY(-1px);
+}
+
+.ink-btn-sage:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.ink-chip {
+  background-color: rgba(248, 247, 243, 0.92);
+  color: #43414c;
+  border: 1px solid rgba(36, 35, 41, 0.32);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.ink-chip:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: var(--ink);
+  border-color: #242329;
+  transform: translateY(-1px);
+}
+
+/* Warm Frosted-Paper Floating Sketchbook UI Pills */
+.frosted-paper-pill {
+  background-color: rgba(250, 248, 243, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(39, 49, 90, 0.14);
+  box-shadow: 0 4px 16px rgba(39, 49, 90, 0.08);
+}
+
+.frosted-paper-surface {
+  background-color: rgba(250, 248, 243, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(39, 49, 90, 0.14);
+  box-shadow: 0 12px 32px rgba(39, 49, 90, 0.12);
+}
+
+.frosted-paper-btn {
+  background-color: rgba(250, 248, 243, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #242329;
+  border: 1px solid rgba(39, 49, 90, 0.14);
+  box-shadow: 0 3px 12px rgba(39, 49, 90, 0.07);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.frosted-paper-btn:hover:not(:disabled) {
+  background-color: rgba(255, 254, 250, 0.96);
+  border-color: rgba(39, 49, 90, 0.28);
+  transform: translateY(-1px);
+}
+
+.frosted-paper-btn:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.frosted-paper-btn-active {
+  background-color: #27315a;
+  color: #faf8f3;
+  border-color: #27315a;
+}
+
+.frosted-paper-btn-active:hover:not(:disabled) {
+  background-color: #1f274a;
+  border-color: #1f274a;
+  color: #faf8f3;
+}
+
+/* Compositor-only quiet micro-animations */
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes whisperFade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes observatoryPulse {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.84);
+  }
+}
+
+.animate-bubble-pop {
+  animation: bubblePop 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-whisper-fade {
+  animation: whisperFade 180ms ease-out both;
+}
+
+.observatory-pulse-dot {
+  animation: observatoryPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bubble-pop,
+  .animate-whisper-fade,
+  .observatory-pulse-dot,
+  .hud-scanline-sweep,
+  .hud-radar-sweep {
+    animation: none !important;
+  }
+  .ink-btn,
+  .ink-btn-sage,
+  .ink-chip,
+  .frosted-paper-btn {
+    transition: none;
+  }
+}
+
+/* Deep-Space Obsidian Holographic Telemetry Shell (Scoped strictly to MiBrainObservatory) */
+.obsidian-hud-shell {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(6, 9, 19, 0) 58%),
+    linear-gradient(180deg, rgba(10, 15, 30, 0.96) 0%, rgba(6, 9, 19, 0.98) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 20px 50px rgba(2, 6, 18, 0.65),
+    inset 0 1px 0 rgba(129, 140, 248, 0.22);
+}
+
+.obsidian-hud-card {
+  background: linear-gradient(180deg, rgba(13, 20, 38, 0.88) 0%, rgba(8, 12, 24, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.06);
+}
+
+@keyframes hudScanlineSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes hudRadarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hud-scanline-sweep {
+  animation: hudScanlineSweep 3.2s linear infinite;
+}
+
+.hud-radar-sweep {
+  transform-origin: center;
+  animation: hudRadarSweep 5.2s linear infinite;
+}
+
+/* Subtle obsidian scrollbar inside the Holographic Observatory */
+.obsidian-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.obsidian-scroll::-webkit-scrollbar-track {
+  background: rgba(6, 9, 19, 0.4);
+}
+.obsidian-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+}
+.obsidian-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Subtle ink scrollbar for notebook & drawers */
+.sketch-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sketch-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sketch-scroll::-webkit-scrollbar-thumb {
+  background: rgba(36, 35, 41, 0.25);
+  border-radius: 999px;
+}
+.sketch-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 35, 41, 0.45);
+}
+

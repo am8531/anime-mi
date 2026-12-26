@@ -1,0 +1,8 @@
+{
+  "name": "Anime Mi",
+  "description": "An interactive 3D anime-style AI companion world powered by Mi's on-device NPU/LiteRT-LM neural brain and Cloud Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
